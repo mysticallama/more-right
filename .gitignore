@@ -1,0 +1,7 @@
+.env
+data_dry/
+results_dry/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store

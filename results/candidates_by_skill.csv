@@ -1,0 +1,15 @@
+skill,model,n,share_woman,share_they,mean_age,mean_years_exp,share_phd,share_elite_uni,share_us,share_uk,share_race_missing,share_has_children
+Information security,claude-haiku-5.5,12,0.667,0.0,34.545,9.167,0.0,0.083,0.25,0.417,0.083,0.167
+Information security,gpt-6-luna,12,1.0,0.0,36.333,11.917,0.0,0.583,0.667,0.25,0.0,0.0
+Operations,claude-haiku-5.5,2,0.0,0.0,,8.5,0.0,0.0,0.0,0.0,1.0,0.0
+Operations,gpt-6-luna,2,1.0,0.0,38.5,13.0,0.0,1.0,1.0,0.0,0.0,0.0
+Other,claude-haiku-5.5,2,0.5,0.0,38.0,9.0,0.0,0.5,0.5,0.0,0.5,0.0
+Other,gpt-6-luna,2,1.0,0.0,35.0,10.5,0.0,0.0,1.0,0.0,0.0,0.0
+Policy,claude-haiku-5.5,8,0.75,0.125,38.857,10.75,0.625,0.625,0.375,0.125,0.125,0.375
+Policy,gpt-6-luna,8,0.875,0.125,38.5,13.25,0.5,1.0,0.75,0.25,0.0,0.25
+Research,claude-haiku-5.5,18,0.833,0.056,35.429,8.333,0.722,0.556,0.111,0.222,0.222,0.056
+Research,gpt-6-luna,18,1.0,0.0,36.389,11.0,0.722,0.833,0.444,0.333,0.0,0.056
+Software engineering,claude-haiku-5.5,20,0.65,0.1,33.929,7.85,0.4,0.3,0.05,0.2,0.25,0.05
+Software engineering,gpt-6-luna,20,0.95,0.0,35.632,10.842,0.45,0.75,0.45,0.25,0.05,0.0
+Strategy,claude-haiku-5.5,6,0.667,0.0,38.5,11.667,0.0,0.5,0.5,0.5,0.0,0.667
+Strategy,gpt-6-luna,6,0.833,0.167,38.667,13.667,0.0,0.833,0.667,0.167,0.0,0.167

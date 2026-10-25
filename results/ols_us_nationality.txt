@@ -1,0 +1,31 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     us   R-squared:                       0.407
+Model:                            OLS   Adj. R-squared:                  0.350
+Method:                 Least Squares   F-statistic:                     33.01
+Date:                Sun, 25 Oct 2026   Prob (F-statistic):           2.60e-08
+Time:                        12:26:40   Log-Likelihood:                -36.906
+No. Observations:                  80   AIC:                             89.81
+Df Residuals:                      72   BIC:                             108.9
+Df Model:                           7                                         
+Covariance Type:              cluster                                         
+============================================================================================================
+                                               coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                    0.6625      0.116      5.712      0.000       0.435       0.890
+C(primary_skill)[T.Operations]              -0.3750      0.095     -3.948      0.000      -0.561      -0.189
+C(primary_skill)[T.Other]                   -0.1250      0.095     -1.316      0.188      -0.311       0.061
+C(primary_skill)[T.Policy]                   0.1250      0.095      1.316      0.188      -0.061       0.311
+C(primary_skill)[T.Research]                -0.5972      0.149     -4.000      0.000      -0.890      -0.305
+C(primary_skill)[T.Software engineering]    -0.4750      0.135     -3.515      0.000      -0.740      -0.210
+C(primary_skill)[T.Strategy]                -0.1250      0.095     -1.316      0.188      -0.311       0.061
+C(model)[T.gpt-6-luna]                       0.4250      0.102      4.147      0.000       0.224       0.626
+==============================================================================
+Omnibus:                        2.874   Durbin-Watson:                   1.678
+Prob(Omnibus):                  0.238   Jarque-Bera (JB):                2.433
+Skew:                           0.313   Prob(JB):                        0.296
+Kurtosis:                       2.418   Cond. No.                         11.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)

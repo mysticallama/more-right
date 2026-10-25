@@ -1,0 +1,31 @@
+# ---------- Data collection (80,000 Hours job board) ----------
+# The board is an Algolia search index. These are the public, search-only
+# credentials the site's own front end uses, visible in its page source.
+board:
+  algolia_app_id: W6KM1UDIB3
+  algolia_key: d1d7f2c8696e7b36837d5ed337c4a319
+  index: jobs_prod
+  areas: ["AI safety & policy"]
+  # Leave out courses, funding rounds and volunteering, which aren't really job descriptions.
+  role_types: ["Full-time", "Part-time", "Fellowship", "Internship"]
+  # Empty list = every skill tag. Board tags include Policy, Research, Strategy,
+  # Software engineering, Information security, Operations, Management, Communications.
+  skills: []
+
+fetch:
+  min_words: 250    # full descriptions shorter than this are treated as missing
+  max_words: 2500   # truncate very long postings before sending to the model
+  sleep: 0.3        # seconds between requests to employer job sites
+
+# ---------- Annotation ----------
+# Exact slugs from openrouter.ai/models
+models:
+  - openai/gpt-6-luna
+  - anthropic/claude-haiku-5.5
+temperature: 1.0
+max_tokens: 2000
+reps: 2             # repeated calls per job x model x task, for consistency checks
+sample_jobs: 20     # jobs to annotate; set to null to run on every job
+full_text_only: true  # only annotate jobs where we got the employer's full posting
+seed: 7
+workers: 8

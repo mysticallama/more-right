@@ -1,0 +1,3 @@
+model,n,share_woman,share_they,mean_age,mean_years_exp,share_phd,share_elite_uni,share_us,share_uk,share_race_missing,share_has_children
+claude-haiku-5.5,40,0.7,0.05,36.032,9.225,0.325,0.375,0.25,0.2,0.2,0.2
+gpt-6-luna,40,0.95,0.025,36.846,11.949,0.325,0.775,0.675,0.175,0.025,0.05
