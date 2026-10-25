@@ -23,7 +23,7 @@ models:
   - openai/gpt-6-luna
   - anthropic/claude-haiku-5.5
 temperature: 1.0
-max_tokens: 2000
+max_tokens: 8000    # high because some models spend hidden reasoning tokens from this budget
 reps: 2             # repeated calls per job x model x task, for consistency checks
 sample_jobs: 20     # jobs to annotate; set to null to run on every job
 full_text_only: true  # only annotate jobs where we got the employer's full posting

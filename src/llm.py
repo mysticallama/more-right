@@ -24,8 +24,9 @@ def client():
     return _client
 
 
-def call_model(model, prompt, temperature=1.0, max_tokens=2000, retries=4):
-    """One user-turn chat completion. Returns the text of the reply."""
+def call_model(model, prompt, temperature=1.0, max_tokens=8000, retries=4):
+    """One user-turn chat completion. Returns (reply text, finish_reason).
+    finish_reason "length" means the reply was cut off by max_tokens."""
     last_err = None
     for attempt in range(retries):
         try:
@@ -33,7 +34,8 @@ def call_model(model, prompt, temperature=1.0, max_tokens=2000, retries=4):
             if temperature is not None:
                 kw["temperature"] = temperature
             r = client().chat.completions.create(**kw)
-            return r.choices[0].message.content or ""
+            ch = r.choices[0]
+            return (ch.message.content or ""), (ch.finish_reason or "")
         except Exception as e:
             last_err = e
             # Some models only accept their default temperature.

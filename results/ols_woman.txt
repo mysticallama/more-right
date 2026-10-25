@@ -1,32 +1,37 @@
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                  woman   R-squared:                       0.242
-Model:                            OLS   Adj. R-squared:                  0.144
-Method:                 Least Squares   F-statistic:                     94.54
-Date:                Sun, 25 Oct 2026   Prob (F-statistic):           4.04e-13
-Time:                        12:26:40   Log-Likelihood:                -25.033
-No. Observations:                  80   AIC:                             70.07
-Df Residuals:                      70   BIC:                             93.89
-Df Model:                           9                                         
+Dep. Variable:                  woman   R-squared:                       0.166
+Model:                            OLS   Adj. R-squared:                  0.154
+Method:                 Least Squares   F-statistic:                     36.19
+Date:                Sun, 25 Oct 2026   Prob (F-statistic):           1.23e-51
+Time:                        13:22:44   Log-Likelihood:                -402.15
+No. Observations:                 984   AIC:                             834.3
+Df Residuals:                     969   BIC:                             907.7
+Df Model:                          14                                         
 Covariance Type:              cluster                                         
 ============================================================================================================
                                                coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------------------------------------
-Intercept                                    0.7294      0.120      6.092      0.000       0.495       0.964
-C(primary_skill)[T.Operations]              -0.4710      0.082     -5.740      0.000      -0.632      -0.310
-C(primary_skill)[T.Other]                   -0.1357      0.055     -2.478      0.013      -0.243      -0.028
-C(primary_skill)[T.Policy]                  -0.6214      0.183     -3.399      0.001      -0.980      -0.263
-C(primary_skill)[T.Research]                -0.0425      0.090     -0.473      0.637      -0.219       0.134
-C(primary_skill)[T.Software engineering]    -0.2294      0.132     -1.741      0.082      -0.488       0.029
-C(primary_skill)[T.Strategy]                 0.0154      0.095      0.162      0.871      -0.171       0.201
-C(model)[T.gpt-6-luna]                       0.2500      0.090      2.766      0.006       0.073       0.427
-masc_rate                                   -0.0061      0.005     -1.341      0.180      -0.015       0.003
-fem_rate                                     0.0176      0.014      1.301      0.193      -0.009       0.044
+Intercept                                    0.7510      0.061     12.364      0.000       0.632       0.870
+C(primary_skill)[T.Engineering]             -0.2979      0.158     -1.883      0.060      -0.608       0.012
+C(primary_skill)[T.Finance]                 -0.0592      0.185     -0.320      0.749      -0.422       0.303
+C(primary_skill)[T.Information security]     0.0175      0.070      0.252      0.801      -0.119       0.154
+C(primary_skill)[T.Legal]                   -0.1536      0.055     -2.769      0.006      -0.262      -0.045
+C(primary_skill)[T.Management]              -0.0835      0.149     -0.559      0.576      -0.377       0.209
+C(primary_skill)[T.Operations]               0.0067      0.067      0.101      0.920      -0.124       0.137
+C(primary_skill)[T.Other]                   -0.0632      0.089     -0.707      0.479      -0.238       0.112
+C(primary_skill)[T.Policy]                  -0.0427      0.078     -0.549      0.583      -0.195       0.110
+C(primary_skill)[T.Research]                 0.0013      0.057      0.023      0.982      -0.110       0.113
+C(primary_skill)[T.Software engineering]    -0.0541      0.062     -0.873      0.383      -0.176       0.067
+C(primary_skill)[T.Strategy]                 0.0457      0.094      0.485      0.628      -0.139       0.231
+C(model)[T.gpt-6-luna]                       0.2988      0.025     11.847      0.000       0.249       0.348
+masc_rate                                    0.0011      0.002      0.435      0.664      -0.004       0.006
+fem_rate                                    -0.0104      0.003     -3.581      0.000      -0.016      -0.005
 ==============================================================================
-Omnibus:                       14.238   Durbin-Watson:                   2.509
-Prob(Omnibus):                  0.001   Jarque-Bera (JB):               15.909
-Skew:                          -1.066   Prob(JB):                     0.000351
-Kurtosis:                       3.480   Cond. No.                         159.
+Omnibus:                      130.185   Durbin-Watson:                   1.867
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              185.208
+Skew:                          -1.062   Prob(JB):                     6.06e-41
+Kurtosis:                       3.044   Cond. No.                         245.
 ==============================================================================
 
 Notes:

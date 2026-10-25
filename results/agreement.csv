@@ -1,14 +1,14 @@
 category,kappa claude-haiku-5.5 vs gpt-6-luna,agree claude-haiku-5.5 vs gpt-6-luna,kappa claude-haiku-5.5 rep0 vs rep1,kappa gpt-6-luna rep0 vs rep1
-gender,,1.0,,
-age,0.0,0.5,0.0,1.0
+gender,0.172,0.902,0.452,0.277
+age,0.058,0.618,0.591,0.751
 race_ethnicity,,1.0,,
-nationality_citizenship,0.0,0.75,0.0,1.0
-disability,,1.0,,0.2
-socioeconomic_class,1.0,1.0,,0.673
-educational_pedigree,,1.0,,1.0
-credential_inflation,0.2,0.5,0.0,1.0
-language,,1.0,,0.0
-caregiving_family,0.5,0.75,1.0,0.418
-geography_location,0.0,0.25,,0.846
-ideology_values,0.0,0.75,,0.429
-other,0.0,0.5,,0.231
+nationality_citizenship,0.479,0.724,0.802,0.765
+disability,0.147,0.756,0.545,0.399
+socioeconomic_class,0.406,0.736,0.599,0.585
+educational_pedigree,0.32,0.772,0.434,0.442
+credential_inflation,0.153,0.508,0.586,0.706
+language,0.215,0.715,0.541,0.562
+caregiving_family,0.29,0.614,0.525,0.631
+geography_location,0.628,0.878,0.733,0.869
+ideology_values,0.184,0.496,0.619,0.761
+other,0.063,0.394,0.398,0.405

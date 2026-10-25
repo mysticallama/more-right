@@ -80,12 +80,12 @@ def main():
     def run(item):
         job, model, task, rep = item
         if args.dry_run:
-            text = fake_reply(task, job, model, rep)
+            text, finish = fake_reply(task, job, model, rep), "stop"
         else:
-            text = call_model(model, build(task, job), cfg["temperature"], cfg["max_tokens"])
+            text, finish = call_model(model, build(task, job), cfg["temperature"], cfg["max_tokens"])
         parsed = parse_json(text)
         row = {"job_id": job["job_id"], "model": model, "task": task, "rep": rep,
-               "parsed": bool(parsed), "response": text, "json": parsed}
+               "parsed": bool(parsed), "finish_reason": finish, "response": text, "json": parsed}
         with _lock:
             append_jsonl(p["annotations"], row)
         return row["parsed"]
@@ -93,6 +93,8 @@ def main():
     out = pmap(run, todo, workers=cfg.get("workers", 8), desc="annotating")
     ok = sum(1 for x in out if x)
     print(f"{ok}/{len(todo)} replies parsed as JSON. Unparsed ones will be retried on the next run.")
+    if ok < len(todo):
+        print("Check finish_reason in data/raw/annotations.jsonl: 'length' means the reply was cut off.")
 
 
 if __name__ == "__main__":

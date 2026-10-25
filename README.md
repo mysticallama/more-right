@@ -41,6 +41,13 @@ Real run:
     python src/annotate.py         # sample_jobs from config.yaml (default 20)
     python src/analyze.py          # tables, plots, hand-coding sheet -> results/
 
+Hand-label the validation sample, then score the models against your labels:
+
+    copy results\handcode_sheet.csv results\handcode_kevin.csv
+    copy results\handcode_sheet.csv results\handcode_seiyoon.csv
+    (each of you fills in your own copy: 1 in every bias category that applies)
+    python src/validate.py         # -> results/validation.csv
+
 `annotate.py` saves each reply as it arrives and skips finished calls, so you can
 stop it and rerun it. Use `--all` to annotate every job with a full description.
 `fetch_jd.py --html` also tries plain web pages for employers that don't use one
@@ -63,5 +70,6 @@ of the three applicant tracking systems; those descriptions are noisier.
     src/prompts.py     audit and ideal-candidate prompts, bias categories
     src/annotate.py    step 3: model calls
     src/lexicon.py     gendered-wording baseline
-    src/analyze.py     step 4: tables, regressions, plots, hand-coding sheet
+    src/analyze.py     step 4: tables, regressions, persona collapse, plots, hand-coding sheet
+    src/validate.py    step 5: hand labels vs model audits
     src/llm.py         OpenRouter client

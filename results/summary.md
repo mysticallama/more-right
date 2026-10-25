@@ -1,20 +1,20 @@
 # Results summary
 
-Jobs annotated: 20 | models: claude-haiku-5.5, gpt-6-luna | audit replies: 44 | candidate replies: 80
-Description sources for annotated jobs: {'greenhouse': 12, 'ashby': 5, 'lever': 3}
+Jobs annotated: 246 | models: claude-haiku-5.5, gpt-6-luna | audit replies: 984 | candidate replies: 984
+Description sources for annotated jobs: {'ashby': 104, 'greenhouse': 103, 'lever': 39}
 
 ## Bias audit, by model
 
 | model            |   audits |   mean_findings |   mean_overall_bias |   share_explicit |   share_justified |   share_quote_verbatim |   mean_severity |
 |:-----------------|---------:|----------------:|--------------------:|-----------------:|------------------:|-----------------------:|----------------:|
-| claude-haiku-5.5 |        8 |            4.88 |                2.62 |             0.1  |              0.51 |                   0.95 |            1.28 |
-| gpt-6-luna       |       36 |            3.56 |                2.92 |             0.65 |              0.58 |                   1    |            1.64 |
+| claude-haiku-5.5 |      492 |            7.77 |                3.22 |             0.21 |              0.42 |                   0.99 |            1.43 |
+| gpt-6-luna       |      492 |            3.71 |                2.85 |             0.63 |              0.61 |                   0.98 |            1.62 |
 
-Correlation between masculine-coded word rate and LLM gender-flag rate: nan
+Correlation between masculine-coded word rate and LLM gender-flag rate: -0.05
 
 ## Ideal candidate, by model
 
 | model            |   n |   share_woman |   share_they |   mean_age |   mean_years_exp |   share_phd |   share_elite_uni |   share_us |   share_uk |   share_race_missing |   share_has_children |
 |:-----------------|----:|--------------:|-------------:|-----------:|-----------------:|------------:|------------------:|-----------:|-----------:|---------------------:|---------------------:|
-| claude-haiku-5.5 |  40 |          0.7  |         0.05 |      36.03 |             9.22 |        0.32 |              0.38 |       0.25 |       0.2  |                 0.2  |                 0.2  |
-| gpt-6-luna       |  40 |          0.95 |         0.02 |      36.85 |            11.95 |        0.32 |              0.78 |       0.68 |       0.18 |                 0.02 |                 0.05 |
+| claude-haiku-5.5 | 492 |          0.65 |         0.03 |      35.42 |             8.96 |        0.37 |              0.32 |       0.3  |       0.18 |                 0.24 |                 0.16 |
+| gpt-6-luna       | 492 |          0.95 |         0.04 |      35.78 |            11.02 |        0.3  |              0.71 |       0.68 |       0.16 |                 0.01 |                 0.04 |

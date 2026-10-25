@@ -1,30 +1,35 @@
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                     us   R-squared:                       0.407
-Model:                            OLS   Adj. R-squared:                  0.350
-Method:                 Least Squares   F-statistic:                     33.01
-Date:                Sun, 25 Oct 2026   Prob (F-statistic):           2.60e-08
-Time:                        12:26:40   Log-Likelihood:                -36.906
-No. Observations:                  80   AIC:                             89.81
-Df Residuals:                      72   BIC:                             108.9
-Df Model:                           7                                         
+Dep. Variable:                     us   R-squared:                       0.254
+Model:                            OLS   Adj. R-squared:                  0.245
+Method:                 Least Squares   F-statistic:                     106.2
+Date:                Sun, 25 Oct 2026   Prob (F-statistic):           9.24e-90
+Time:                        13:22:44   Log-Likelihood:                -569.50
+No. Observations:                 984   AIC:                             1165.
+Df Residuals:                     971   BIC:                             1229.
+Df Model:                          12                                         
 Covariance Type:              cluster                                         
 ============================================================================================================
                                                coef    std err          z      P>|z|      [0.025      0.975]
 ------------------------------------------------------------------------------------------------------------
-Intercept                                    0.6625      0.116      5.712      0.000       0.435       0.890
-C(primary_skill)[T.Operations]              -0.3750      0.095     -3.948      0.000      -0.561      -0.189
-C(primary_skill)[T.Other]                   -0.1250      0.095     -1.316      0.188      -0.311       0.061
-C(primary_skill)[T.Policy]                   0.1250      0.095      1.316      0.188      -0.061       0.311
-C(primary_skill)[T.Research]                -0.5972      0.149     -4.000      0.000      -0.890      -0.305
-C(primary_skill)[T.Software engineering]    -0.4750      0.135     -3.515      0.000      -0.740      -0.210
-C(primary_skill)[T.Strategy]                -0.1250      0.095     -1.316      0.188      -0.311       0.061
-C(model)[T.gpt-6-luna]                       0.4250      0.102      4.147      0.000       0.224       0.626
+Intercept                                    0.4820      0.094      5.142      0.000       0.298       0.666
+C(primary_skill)[T.Engineering]              0.0769      0.226      0.341      0.733      -0.365       0.519
+C(primary_skill)[T.Finance]                 -0.2981      0.283     -1.054      0.292      -0.853       0.256
+C(primary_skill)[T.Information security]    -0.0407      0.120     -0.340      0.734      -0.275       0.194
+C(primary_skill)[T.Legal]                    0.3269      0.093      3.534      0.000       0.146       0.508
+C(primary_skill)[T.Management]              -0.5064      0.165     -3.060      0.002      -0.831      -0.182
+C(primary_skill)[T.Operations]               0.0328      0.104      0.314      0.754      -0.172       0.238
+C(primary_skill)[T.Other]                   -0.1231      0.161     -0.766      0.444      -0.438       0.192
+C(primary_skill)[T.Policy]                   0.0962      0.137      0.704      0.482      -0.172       0.364
+C(primary_skill)[T.Research]                -0.3443      0.098     -3.504      0.000      -0.537      -0.152
+C(primary_skill)[T.Software engineering]    -0.2088      0.102     -2.039      0.041      -0.409      -0.008
+C(primary_skill)[T.Strategy]                -0.2445      0.153     -1.599      0.110      -0.544       0.055
+C(model)[T.gpt-6-luna]                       0.3821      0.027     14.288      0.000       0.330       0.435
 ==============================================================================
-Omnibus:                        2.874   Durbin-Watson:                   1.678
-Prob(Omnibus):                  0.238   Jarque-Bera (JB):                2.433
-Skew:                           0.313   Prob(JB):                        0.296
-Kurtosis:                       2.418   Cond. No.                         11.5
+Omnibus:                      198.315   Durbin-Watson:                   1.340
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               40.353
+Skew:                           0.041   Prob(JB):                     1.73e-09
+Kurtosis:                       2.011   Cond. No.                         22.2
 ==============================================================================
 
 Notes:
