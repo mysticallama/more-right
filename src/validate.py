@@ -1,11 +1,11 @@
-"""Step 5: compare your hand labels with the models' bias audits.
+r"""Step 5: compare your hand labels with the models' bias audits.
 
 How to label:
-  1. Each of you copies results/handcode_sheet.csv to results/handcode_<yourname>.csv
-     (for example handcode_kevin.csv and handcode_seiyoon.csv).
-  2. Read each posting and put 1 in every category column you think applies.
-     Leave the rest blank (blank counts as 0). Label every row, without looking at the model output.
-  3. Run:  python src/validate.py
+  1. python src/make_labeler.py, then double-click results/labeler.html.
+  2. Type your name, label all 20 postings, click "Download my labels".
+  3. Move the downloaded handcode_<yourname>.csv into results/ (one per coder).
+  4. Run:  python src/validate.py
+     or point it at the files directly:  python src/validate.py path\to\handcode_kevin.csv path\to\handcode_seiyoon.csv
 
 A category counts as flagged by a model if it was flagged in at least half of that
 model's repeated runs on the posting. With two coders, the human label is 1 if
@@ -36,13 +36,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--consensus", choices=["either", "both"], default="either")
+    ap.add_argument("files", nargs="*", help="labeled CSVs (default: results/handcode_*.csv)")
     args = ap.parse_args()
     p = paths(args.dry_run)
     out = p["results"]
 
-    files = sorted(f for f in out.glob("handcode_*.csv") if f.name != "handcode_sheet.csv")
+    from pathlib import Path
+    files = [Path(f) for f in args.files] or sorted(f for f in out.glob("handcode_*.csv") if f.name != "handcode_sheet.csv")
     if not files:
-        raise SystemExit("No labeled files yet. Copy results/handcode_sheet.csv to results/handcode_<name>.csv and fill it in.")
+        raise SystemExit("No labeled files yet. Run make_labeler.py, label in results/labeler.html, and put handcode_<name>.csv in results/.")
     coders = {}
     for f in files:
         d = pd.read_csv(f, dtype={"job_id": str}, encoding="utf-8-sig")

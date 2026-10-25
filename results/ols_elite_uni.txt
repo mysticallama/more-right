@@ -4,7 +4,7 @@ Dep. Variable:                  elite   R-squared:                       0.210
 Model:                            OLS   Adj. R-squared:                  0.201
 Method:                 Least Squares   F-statistic:                     45.04
 Date:                Sun, 25 Oct 2026   Prob (F-statistic):           1.28e-52
-Time:                        13:22:44   Log-Likelihood:                -597.64
+Time:                        13:29:12   Log-Likelihood:                -597.64
 No. Observations:                 984   AIC:                             1221.
 Df Residuals:                     971   BIC:                             1285.
 Df Model:                          12                                         
