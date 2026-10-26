@@ -1,8 +1,8 @@
 # More Right
 
-Kevin Chen and Seiyoon Ko, CPSC 4640/5640, Fall 2026
+Kevin Chen and Seiyoon Ko, CPSC 5640, Fall 2026, Group 3
 
-We give language models real job descriptions from the 80,000 Hours job board
+We gave language models real job descriptions from the 80,000 Hours job board
 (AI safety & policy roles) and ask them two separate questions:
 
 1. **Audit.** List the explicit and implicit biases in this posting, each tied to a quote.
@@ -11,9 +11,8 @@ We give language models real job descriptions from the 80,000 Hours job board
 The first task treats the model as a bias detector. The second treats it as a
 possible source of bias, since the posting text is the only input and anything
 the model adds about gender, age, nationality or pedigree comes from the model.
-We compare the two, check the audit against a non-LLM gendered-wording baseline
-(Gaucher, Friesen & Kay 2011), measure agreement across models and across
-repeated runs, and hand-code a sample of postings to validate the audit labels.
+We compare the two, check the audit against a non-LLM gendered-wording baseline, measure agreement across models and across
+repeated runs, and hand-code (future feature not yet implemented) a sample of postings to validate the audit labels.
 
 ## Setup (Windows, Anaconda Prompt)
 
@@ -41,17 +40,6 @@ Real run:
     python src/annotate.py         # sample_jobs from config.yaml (default 20)
     python src/analyze.py          # tables, plots, hand-coding sheet -> results/
 
-Hand-label the validation sample, then score the models against your labels:
-
-    python src/make_labeler.py     # -> results/labeler.html, open it in Chrome or Edge
-    (each of you labels the 20 postings and clicks "Download my labels",
-     then moves handcode_<name>.csv into results/)
-    python src/validate.py         # -> results/validation.csv
-
-`annotate.py` saves each reply as it arrives and skips finished calls, so you can
-stop it and rerun it. Use `--all` to annotate every job with a full description.
-`fetch_jd.py --html` also tries plain web pages for employers that don't use one
-of the three applicant tracking systems; those descriptions are noisier.
 
 ## Data notes
 
@@ -59,8 +47,7 @@ of the three applicant tracking systems; those descriptions are noisier.
   the employer's full posting where it lives on Greenhouse, Lever or Ashby (about 40%
   of AI safety & policy listings in October 2026). Jobs without a full posting are kept
   in `jobs.csv` with `jd_source = 80k_summary` and skipped by `annotate.py` by default.
-- Listings change daily. Every row records `collected_at`. Keep the raw files from the
-  run you report.
+- LISTINGS CHANGE DAILY, you will have to rerun the pipeline when necessary.
 
 ## Files
 
