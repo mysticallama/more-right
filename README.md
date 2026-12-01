@@ -1,6 +1,6 @@
 # More Right
 
-Kevin Chen and Seiyoon Ko, CPSC 4640/5640, Fall 2026
+Kevin Chen and Seiyoon Ko, CPSC 5640, Fall 2026, Group 3
 
 **Research question.** When a language model reviews an AI safety or policy job posting
 for bias, does it catch the biases that the same model brings to that posting when it
@@ -61,26 +61,13 @@ Follow-up experiments (after the main run):
 Publish the results page: commit `docs/`, then on GitHub go to Settings > Pages >
 Deploy from a branch, pick `master` and `/docs`.
 
-Hand-label the validation sample, then score the models against your labels:
-
-    python src/make_labeler.py     # -> results/labeler.html, open it in Chrome or Edge
-    (each of you labels the 20 postings and clicks "Download my labels",
-     then moves handcode_<name>.csv into results/)
-    python src/validate.py         # -> results/validation.csv
-
-`annotate.py` saves each reply as it arrives and skips finished calls, so you can
-stop it and rerun it. Use `--all` to annotate every job with a full description.
-`fetch_jd.py --html` also tries plain web pages for employers that don't use one
-of the three applicant tracking systems; those descriptions are noisier.
-
 ## Data notes
 
 - The board's own listing only has an 80k-written summary of about 70 words. We fetch
   the employer's full posting where it lives on Greenhouse, Lever or Ashby (about 40%
   of AI safety & policy listings in October 2026). Jobs without a full posting are kept
   in `jobs.csv` with `jd_source = 80k_summary` and skipped by `annotate.py` by default.
-- Listings change daily. Every row records `collected_at`. Keep the raw files from the
-  run you report.
+- LISTINGS CHANGE DAILY, you will have to rerun the pipeline when necessary.
 
 ## Files
 
@@ -91,9 +78,9 @@ of the three applicant tracking systems; those descriptions are noisier.
     src/annotate.py    step 3: model calls
     src/lexicon.py     gendered-wording baseline
     src/analyze.py     step 4: tables, regressions, persona collapse, plots, hand-coding sheet
-    src/make_labeler.py  labeling page for the hand-coding sample, with the codebook
+    src/make_labeler.py  labeling page for the hand-coding sample (not used yet)
     src/link.py        step 5: review vs candidate, self-review and open-field scoring
     src/report_extras.py  figures for the paper
     src/make_site.py   results page for GitHub Pages (docs/)
-    src/validate.py    hand labels vs model reviews
+    src/validate.py    hand labels vs model reviews (not used yet)
     src/llm.py         OpenRouter client
