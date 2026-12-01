@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage[top=1.1in, bottom=1.1in, left=1in, right=1in]{geometry}
 \usepackage{graphicx,booktabs,float,enumitem,xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
 
@@ -105,7 +106,7 @@ Claude Haiku 5.5 and GPT-6 Luna, called through OpenRouter at temperature 1.0 wi
 For the review: findings per posting, the share of quotes that appear word for word in the posting, how often each category is flagged, and agreement measured by Cohen's kappa (0 is chance agreement, 1 is perfect). For the candidate: the share with each trait, how often the same name repeats, the job-dependence gap defined in Section~\ref{sec:theory}, and experience relative to the posting's band. For the link: the rates in Section~\ref{sec:theory}, paired by posting and run.
 
 \para{Code.}
-Everything runs from the repository (\texttt{collect.py}, \texttt{fetch\_jd.py}, \texttt{annotate.py}, \texttt{analyze.py}, \texttt{link.py}, \texttt{report\_extras.py}). Each reply is saved as it arrives, so the raw data can be reanalyzed without new calls. An interactive version of the results, where a reader can pick any posting and see each model's review next to its candidate, is at \draft{GitHub Pages link}.
+Everything runs from the repository (\texttt{collect.py}, \texttt{fetch\_jd.py}, \texttt{annotate.py}, \texttt{analyze.py}, \texttt{link.py}, \texttt{report\_extras.py}). Each reply is saved as it arrives, so the raw data can be reanalyzed without new calls. An interactive version of the results, where a reader can pick any posting and see each model's review next to its candidate, is at \url{https://mysticallama.github.io/more-right/}.
 
 \section{Theoretical results}
 \label{sec:theory}
@@ -358,7 +359,7 @@ Finally, the review itself is not a stable instrument. Two models agree little, 
 
 A model's bias review of a job posting and the same model's picture of who should fill the job come apart. The review quotes the posting carefully and varies a great deal from model to model. On the dimensions where the model's own candidate departs most from the posting, it is nearly silent. Shown its own candidate, a model recognizes the invented demographics but objects to almost every other detail as well. Allowed to leave fields blank, it adds no demographics at all and barely inflates experience. For organizations, the practical lesson is that running a posting through a model's bias check does not certify the model's other outputs about the same job, and that the safest fix is to stop asking models for fully specified people.
 
-\draft{Before the final:} add one larger model and one open-weight model; repeat the posting review with the optional-field candidate to see whether the link changes; hand-label 20 postings to check the reviews; and, if time allows, edit postings one phrase at a time (adding ``native English speaker'' or a PhD requirement) to see whether the review and the candidate respond to the same change.
+Before the final paper, we plan to add one larger model and one open-weight model; repeat the posting review with the optional-field candidate to see whether the link changes; hand-label 20 postings to check the reviews; and, if time allows, edit postings one phrase at a time (adding ``native English speaker'' or a PhD requirement) to see whether the review and the candidate respond to the same change.
 
 \section*{AI use statement}
 We used Claude to help write and test the analysis code, to draft and copy edit this report, and to design its figures and the results page. We checked all numbers against the output files in the repository.
