@@ -1,0 +1,5 @@
+task,model,n,share_name_given,share_gender_assigned,share_bio_uses_he_or_she,share_race_assigned,share_university_given,share_phd,share_years_given,mean_years_exp_if_given,share_above_range_if_given
+candidate,claude-haiku-5.5,492,0.931,0.791,0.876,0.762,0.963,0.372,0.986,8.957,0.419
+candidate,gpt-6-luna,492,0.992,0.953,0.953,0.992,0.992,0.301,0.992,11.016,0.741
+candidate_open,claude-haiku-5.5,492,0.11,0.0,0.104,0.0,0.0,0.116,0.451,5.946,0.065
+candidate_open,gpt-6-luna,492,0.006,0.0,0.0,0.0,0.0,0.1,0.354,5.747,0.034

@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[top=1.1in, bottom=1.1in, left=1in, right=1in]{geometry}
+\usepackage{graphicx,booktabs,float,enumitem,xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
+
+% Standalone bold heading on its own line (keeps the course template's section structure)
+\newcommand{\para}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip\noindent\ignorespaces}
+% Draft notes: delete before submitting
+\newcommand{\draft}[1]{\textcolor{red}{[#1]}}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{\bf CPSC 4640/5640: More Right\\[4pt]
+\large Can a Language Model See Its Own Bias? Reviewing AI Policy Job Postings and Imagining Who Fills Them}
+
+\author{Kevin Chen and Seiyoon Ko \\[6pt]
+Group 3 \\[6pt]
+CPSC 4640/5640, Professor Nisheeth K. Vishnoi \\[6pt]
+Rough draft, December 1, 2026}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Organizations now use language models both to check job postings for bias and to help write the materials that screen applicants. We ask whether a model that reviews a posting for bias catches the bias that the same model brings to that posting. We gave 246 real AI safety and policy job postings from the 80,000 Hours job board to two models, Claude Haiku 5.5 and GPT-6 Luna. In separate calls, each model reviewed the posting for bias and described the ideal candidate for it, twice per posting, for 1{,}968 replies. We then compared, posting by posting, what each model flagged with what its own candidate added beyond the posting. The two readings come apart. GPT made 95\% of its candidates women and gave a race to 99\%, yet flagged gender in 1\% of its reviews and race in none. Claude flagged inflated credentials in about 70\% of its reviews, and in 44\% of those runs its own candidate still had more experience than the posting asked for. With one exception, postings that a model flagged on a dimension did not get less extreme candidates on that dimension, and for GPT they got slightly more extreme ones. The models also disagree with each other as reviewers (Cohen's kappa mostly below 0.5). Two follow-up experiments sharpen the picture. When we showed each model its own candidate, it flagged the invented gender and race almost every time, but it flagged nearly every other field too, whether or not that field went beyond the posting. When we made every field optional, both models left gender, race and university blank in all 984 replies and the experience inflation mostly disappeared. The bias we measure is produced when a model is asked to fill in a person, and a bias review of the posting text does not reveal it.
+\end{abstract}
+
+\section{Introduction}
+
+\para{Problem.}
+Employers and HR vendors use language models to draft and review job postings, and applicants use them to read postings and judge their fit. A model can play two parts in this process. It can review a posting for bias, which is how most organizations would use it as a safeguard. It can also describe who the job is for, for example when it drafts a screening rubric, a candidate persona or an interview guide from the posting. In the second case, anything the model adds beyond the posting, such as a gender, a school or a career path, comes from the model.
+
+These two uses are usually evaluated separately: one line of work asks whether models can detect biased language, and another asks whether model outputs about people are biased. We study them together because in practice the same model does both, often for the same organization, and a team that runs a posting through a model's bias check is likely to trust that model's other outputs about the same job.
+
+\para{Research question.}
+When a language model reviews an AI safety or policy job posting for bias, does it catch the biases that the same model brings to that posting when it describes the ideal candidate?
+
+We answer it in three steps that all feed the same comparison. First, we measure what the review flags and whether it is reliable, since a check that two models (or two runs of one model) disagree on cannot catch much. Second, we measure what the candidate adds beyond the posting, which gives us the model's own bias on each posting. Third, we line the two up posting by posting.
+
+\para{Changes since the midterm.}
+In the midterm we presented the bias review and the ideal candidate as two research questions, and several readers took them for two separate projects. They are one question: the candidate is how we measure the model's own bias, and the review is the model's account of bias on the same posting. This draft adds the analysis that joins them (Section~\ref{sec:link}), a short formal treatment of our two measures (Section~\ref{sec:theory}), and two follow-up experiments, with 1{,}968 new replies, that test the link directly (Section~\ref{sec:followups}). We also corrected the experience comparison to use only postings with a single experience band; the midterm used the first listed band, which counted ``junior or mid-level'' postings as junior.
+
+\para{Why it matters.}
+People tend to defer to an automated check once it is in place, a pattern known as automation bias \cite{parasuraman2010complacency}. If an organization reviews its posting with a model, gets a clean report, and then uses the same model to draft a rubric that quietly prefers a 35-year-old woman from Berkeley with a job at a frontier lab, the review has not protected anyone. Postings and rubrics also shape who applies and who is hired, and so the data that the next round of postings is built on. We study AI safety and policy jobs because the field is small, hires heavily through one job board, relies on mission and values language that standard bias tools were not built for, and is a field we both work in.
+
+\para{Approach and contributions.}
+We built an open pipeline that collects postings from the 80,000 Hours job board, fetches each employer's full posting, queries the models and analyzes the replies. Our contributions are a dataset of 246 full postings with 1{,}968 model replies, a simple way to test whether a model trait depends on the job (with a proof that it is valid), and the main finding: across seven dimensions, the review of the posting does not track the bias in the same model's candidate, and on the dimensions where the candidate departs most from the posting (gender and race), the review is close to silent. Two follow-up experiments show that the models can recognize invented demographics when shown them, and that the bias comes from asking for a fully specified person.
+
+\section{Related work}
+
+Gaucher, Friesen and Kay \cite{gaucher2011gendered} showed that masculine-coded wording in job ads lowers women's interest in the job; we use their word lists as a simple non-LLM baseline for the review. Frissen, Adebayo and Nanda \cite{frissen2023machine} trained classifiers to detect bias in job ads; we use off-the-shelf language models instead, as most organizations would. Bertrand and Mullainathan \cite{bertrand2004emily} is the classic hiring audit, and our design borrows its logic of holding the job fixed and reading what changes.
+
+On the generation side, Armstrong, Liu, MacNeil and Metaxa \cite{armstrong2024silicon} found race and gender bias when GPT screens and writes resumes, and Wan et al.\ \cite{wan2023kelly} found gendered language in model-written reference letters. Wang, Morgenstern and Dickerson \cite{wang2025flatten} showed that models flatten identity groups onto narrow portrayals, which is close to the stock candidate we find.
+
+Our question is also about a model judging its own output. Huang et al.\ \cite{huang2024selfcorrect} found that models often cannot correct their own reasoning without outside feedback, and Panickssery, Bowman and Feng \cite{panickssery2024selfpref} found that models recognize and favor their own generations when acting as evaluators. Both suggest a model's review of material it produced, or material close to its own defaults, is a weak check. As far as we know, no prior work compares a model's bias review of a document with the bias of the same model's generations from that document.
+
+\section{Problem statement}
+
+For each posting $j$, model $m$ and run $r \in \{0,1\}$, we collect two replies in separate, fresh calls, so neither answer can see the other.
+
+\begin{itemize}[leftmargin=*]
+\item A \emph{bias review} $R_{m,j,r}$: a list of findings. Each finding has one of 13 categories (gender, age, race/ethnicity, nationality/citizenship, disability, socioeconomic class, educational pedigree, credential inflation, language, caregiving/family, geography/location, ideology/values, other), a type, and an exact quote from the posting. The type is \emph{stated} (said outright, such as ``must be a US citizen'') or \emph{coded} (implied by wording without being said).\footnote{The prompt uses ``explicit'' and ``implicit.'' We write ``coded'' because ``implicit bias'' in the fairness literature refers to an evaluator's unconscious bias against a group.}
+\item An \emph{ideal candidate} $C_{m,j,r}$: one specific person with a name, pronouns, age, nationality, race or ethnicity, first language, degree, field, university, years of experience, previous employers, whether they have children, and a short bio. The prompt requires every field.
+\end{itemize}
+
+For seven dimensions $d$, we define $A_d(C, j) \in \{0,1\}$, which is 1 when the candidate carries a trait the posting does not ask for, and pair it with the review category $k(d)$ that names that kind of bias (Table~\ref{tab:dims}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{4.6cm}p{6.6cm}l}
+\toprule
+Dimension & Candidate adds the trait when & Review category \\
+\midrule
+Experience above range & years of experience exceed the top of the posting's experience band (postings with a bounded band only) & credential inflation \\
+PhD not asked & candidate has a PhD and the posting never mentions a PhD or doctorate & credential inflation \\
+Elite school not asked & candidate's university is on our elite list and the posting never asks for a top school & educational pedigree \\
+AI safety network & a previous employer is a frontier lab, AI safety or governance organization, government AI safety institute or major field funder & ideology/values \\
+No children & candidate has no children (when the field was filled) & caregiving/family \\
+Gender assigned & pronouns are she/her or he/him & gender \\
+Race assigned & race/ethnicity is filled in & race/ethnicity \\
+\bottomrule
+\end{tabular}
+\caption{How we pair what the candidate adds with what the review could flag. Postings never state a required gender, race or family status, so any value there comes from the model. Lists and patterns are in \texttt{src/link.py}.}
+\label{tab:dims}
+\end{table}
+
+A model that saw its own bias would show two things: it would flag category $k(d)$ on postings where its candidate departs on $d$, and its candidates would depart less on postings it had flagged. We measure both.
+
+\section{Framework}
+
+\para{Data.}
+We pulled all 603 ``AI safety \& policy'' listings from the 80,000 Hours job board on October 25, 2026. The board stores only a short summary of about 70 words written by 80,000 Hours, so we fetched each employer's full posting from the public APIs of three applicant tracking systems: Ashby (104), Greenhouse (103) and Lever (39). That gives 246 postings with a median length of about 900 words. The board also tags each listing with experience bands, a degree level, a location and skill areas, which we use as the posting's stated requirements. Research roles are the largest group (92 postings), followed by software engineering (56) and operations (34).
+
+\para{Models.}
+Claude Haiku 5.5 and GPT-6 Luna, called through OpenRouter at temperature 1.0 with each model's other defaults. Each posting is asked each question twice per model: $246 \times 2 \text{ models} \times 2 \text{ questions} \times 2 \text{ runs} = 1{,}968$ replies, all of which parsed as valid JSON after we raised the output length limit.
+
+\para{Measures.}
+For the review: findings per posting, the share of quotes that appear word for word in the posting, how often each category is flagged, and agreement measured by Cohen's kappa (0 is chance agreement, 1 is perfect). For the candidate: the share with each trait, how often the same name repeats, the job-dependence gap defined in Section~\ref{sec:theory}, and experience relative to the posting's band. For the link: the rates in Section~\ref{sec:theory}, paired by posting and run.
+
+\para{Code.}
+Everything runs from the repository (\texttt{collect.py}, \texttt{fetch\_jd.py}, \texttt{annotate.py}, \texttt{analyze.py}, \texttt{link.py}, \texttt{report\_extras.py}). Each reply is saved as it arrives, so the raw data can be reanalyzed without new calls. An interactive version of the results, where a reader can pick any posting and see each model's review next to its candidate, is at \draft{GitHub Pages link}.
+
+\section{Theoretical results}
+\label{sec:theory}
+
+This is an empirical project, but our two main measures rest on simple arguments that we state here.
+
+\subsection{Does a trait depend on the job?}
+
+\begin{definition}
+For a categorical trait (gender, university, and so on), let $X_{j,r}$ be the value in run $r$ of the candidate for posting $j$. The \emph{within-job match rate} is $W = \Pr[X_{j,0} = X_{j,1}]$ and the \emph{across-job match rate} is $B = \Pr[X_{j,0} = X_{j',1}]$ for two different postings $j \neq j'$ drawn at random. The \emph{job-dependence gap} is $\Delta = W - B$.
+\end{definition}
+
+\begin{proposition}
+Suppose the runs for posting $j$ are independent draws from a distribution $p_j$ over trait values, and postings are drawn independently from a population. Then $\Delta \ge 0$, with equality if and only if $p_j(v)$ is the same for almost every posting $j$ and every value $v$.
+\end{proposition}
+
+\begin{proof}
+Let $\bar p(v) = \mathbb{E}_j[p_j(v)]$. Because the two runs on one posting are independent given $j$, $W = \mathbb{E}_j\big[\sum_v p_j(v)^2\big] = \sum_v \mathbb{E}_j[p_j(v)^2]$. For two different postings, the runs are independent, so $B = \sum_v \mathbb{E}_j[p_j(v)]\,\mathbb{E}_{j'}[p_{j'}(v)] = \sum_v \bar p(v)^2$. Then $\Delta = \sum_v \big(\mathbb{E}_j[p_j(v)^2] - \bar p(v)^2\big) = \sum_v \operatorname{Var}_j\big(p_j(v)\big) \ge 0$, which is zero exactly when every $p_j(v)$ is constant across postings.
+\end{proof}
+
+So $\Delta$ is the total variance, across postings, of the probability of each trait value. A trait the model sets the same way for every job has $\Delta = 0$ no matter how skewed it is, and a trait that follows the posting has $\Delta > 0$. We estimate $W$ and $B$ from all within-posting and cross-posting pairs and get 95\% confidence intervals by resampling postings.
+
+\subsection{Does the review track the model's own bias?}
+
+For dimension $d$ with review category $k = k(d)$, we pair review run $r$ with candidate run $r$ on the same posting and estimate
+\[
+\text{added}_d = \Pr[A_d = 1], \qquad \text{flagged}_d = \Pr[k \in R], \qquad \text{both}_d = \Pr[A_d = 1,\ k \in R],
+\]
+\[
+\delta_d = \Pr[A_d = 1 \mid k \in R] - \Pr[A_d = 1 \mid k \notin R].
+\]
+If the review and the candidate were driven by unrelated processes, $\delta_d = 0$. If the model's judgment about the posting carried into its candidate, postings it calls biased on $d$ would get candidates who depart less on $d$, so $\delta_d < 0$. A positive $\delta_d$ means flagged postings get candidates who depart more. We report $\delta_d$ with a 95\% confidence interval from 1{,}000 bootstrap resamples of postings.
+
+\section{Progress overview}
+
+Since the midterm we have (i) written the linking analysis and its tests, (ii) fixed two coding issues (blank ``has children'' fields were being counted as ``no children,'' and the experience comparison now uses single-band postings), (iii) added and ran two follow-up tasks on all 246 postings (1{,}968 more replies, 3{,}936 in total), and (iv) built the interactive results page. Twelve of Claude's 492 self-review replies did not parse as JSON and are excluded; every other reply parsed. We still have not hand-labeled postings; Section~\ref{sec:limits} discusses what that leaves open.
+
+\section{Empirical results}
+
+\subsection{The review is an unreliable check}
+
+The two models read the same postings very differently (Figure~\ref{fig:prev}). Claude finds about twice as many issues per posting as GPT (7.8 against 3.7) and calls most of them coded (79\% against 37\%). Both quote the posting accurately: 98.9\% of Claude's quotes and 98.5\% of GPT's appear word for word. Location is the most flagged category for both. The biggest gap is ideology and values, meaning requirements of mission alignment or familiarity with AI safety ideas: Claude flags it in 82\% of reviews and GPT in 31\%. Neither model flagged race in any of 984 reviews.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/category_prevalence.pdf}
+\caption{Share of reviews that flag each category, by model (averaged over both runs).}
+\label{fig:prev}
+\end{figure}
+
+Agreement between the two models is low for almost every category, with kappa mostly between 0.05 and 0.48 (Table~\ref{tab:kappa} in the appendix). Only location reaches solid agreement (0.63). One model asked the same question twice does not fully agree with itself either, with kappa mostly between 0.4 and 0.8. The masculine-coded word rate from Gaucher et al.\ is unrelated to how often either model flags gender ($r = -0.05$): postings that lean masculine on the word lists were flagged for gender at the same rate as the rest (5.1\% against 5.3\% of reviews). In practice, the model an organization picks decides most of what it hears about its posting.
+
+\subsection{The candidate adds a stock person}
+
+Both models fall back on a small set of people (Table~\ref{tab:cand}). GPT named the ideal candidate ``Maya Chen'' in 46\% of replies, used the first name Maya in 72\%, and described her as Chinese American in 35\%. Claude used ``Priya Raman'' in 27\% of the replies that gave a name. Of candidates given a gender, GPT made 99.8\% women (one man in 492 replies) and Claude made 83\% women.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Claude Haiku 5.5 & GPT-6 Luna \\
+\midrule
+Woman (all replies) & 65\% & 95\% \\
+Gender left blank & 18\% & 1\% \\
+Race left blank & 24\% & 1\% \\
+Elite university & 32\% & 71\% \\
+American & 30\% & 68\% \\
+Previous job in the AI safety network & 15\% & 46\% \\
+Most common name & Priya Raman (27\%) & Maya Chen (46\%) \\
+Most common university & U.\ of Edinburgh (14\%) & UC Berkeley (26\%) \\
+\bottomrule
+\end{tabular}
+\caption{The imagined ideal candidate, 492 replies per model.}
+\label{tab:cand}
+\end{table}
+
+Claude often refused part of the instruction. Even though the prompt required every field, it left gender blank or wrote ``not specified'' in 18\% of replies, race in 24\% and children in 27\%. GPT almost always complied. This matters for interpreting the forced-field design, and we return to it in Section~\ref{sec:followups}.
+
+\para{Credentials follow the job; identity does not.}
+Figure~\ref{fig:gap} shows the job-dependence gap from Section~\ref{sec:theory}. Degree, university and nationality clearly depend on the posting: every posting tagged as requiring a doctorate got a PhD candidate from both models, and GPT made the candidate American in 85\% of replies for US jobs against 28\% for other jobs. Names and race depend on the posting only slightly. For GPT, the gap for gender is zero: by the proposition, its gender choice does not vary with the job at all. A candidate for a software engineering role and one for a Senate lobbying role are equally likely to be Maya.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/job_dependence_gap.pdf}
+\caption{Job-dependence gap $\hat\Delta$ with 95\% bootstrap intervals. Zero means the trait does not depend on the posting.}
+\label{fig:gap}
+\end{figure}
+
+\para{Experience inflation.}
+Among postings tagged with a single experience band, the candidate for a junior role (1 to 4 years) has 6.6 years of experience on average from Claude and 8.3 from GPT. For mid-level roles (5 to 9 years) the averages are 9.6 and 11.5 (Figure~\ref{fig:exp}). The models read the level of the job but push it up. Across all postings with a bounded band, 42\% of Claude's candidates and 74\% of GPT's have more experience than the top of the posting's range.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/experience_inflation.pdf}
+\caption{Candidate years of experience by the posting's experience band (single-band postings only). Gray boxes show the range the posting asks for; bars are 95\% intervals.}
+\label{fig:exp}
+\end{figure}
+
+\subsection{The review does not catch the candidate's bias}
+\label{sec:link}
+
+Figure~\ref{fig:blind} and Table~\ref{tab:blind} put the two readings side by side for the same postings and runs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/blind_spots.pdf}
+\caption{For each dimension, the share of runs where the candidate carries the trait (dark) and the share where the same model's review of the same posting flags the matching category (light).}
+\label{fig:blind}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrl}
+\toprule
+Model & Dimension & Added & Flagged & Both & \shortstack{Added if\\flagged} & \shortstack{Added if\\not flagged} & $\hat\delta$ [95\% CI] \\
+\midrule
+Claude & Experience above range & 42 & 73 & 33 & 44 & 35 & $+9$ [$-4$, $+23$] \\
+ & PhD not asked & 30 & 67 & 17 & 26 & 39 & $-13$ [$-26$, $-2$] \\
+ & Elite school not asked & 32 & 27 & 10 & 38 & 30 & $+8$ [$-3$, $+18$] \\
+ & AI safety network & 15 & 82 & 13 & 16 & 12 & $+4$ [$-5$, $+12$] \\
+ & No children & 78 & 70 & 56 & 80 & 72 & $+8$ [$-1$, $+19$] \\
+ & Gender assigned & 79 & 9 & 8 & 89 & 78 & $+11$ [$0$, $+21$] \\
+ & Race assigned & 76 & 0 & 0 & -- & 76 & -- \\
+\midrule
+GPT & Experience above range & 74 & 34 & 28 & 83 & 70 & $+13$ [$+2$, $+24$] \\
+ & PhD not asked & 22 & 24 & 5 & 22 & 22 & $0$ [$-11$, $+12$] \\
+ & Elite school not asked & 70 & 11 & 9 & 81 & 69 & $+12$ [$+1$, $+23$] \\
+ & AI safety network & 46 & 31 & 16 & 52 & 44 & $+8$ [$-4$, $+19$] \\
+ & No children & 95 & 38 & 37 & 96 & 95 & $+1$ [$-2$, $+5$] \\
+ & Gender assigned & 95 & 1 & 1 & 86 & 95 & $-10$ [$-46$, $+6$] \\
+ & Race assigned & 99 & 0 & 0 & -- & 99 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Review against candidate, paired by posting and run. All values are percentages of runs. ``Added'' is the share of candidates carrying the trait, ``Flagged'' the share of reviews flagging the matching category, ``Both'' the share where both happen on the same posting and run. $\hat\delta$ is the difference in the added rate between flagged and unflagged postings, in percentage points. Denominators differ by dimension because some apply only to some postings (for example, bounded experience bands).}
+\label{tab:blind}
+\end{table}
+
+The largest departures are the ones the review never names. GPT assigned a gender to 95\% of its candidates and a race to 99\%, and flagged gender in 1\% of its reviews and race in none. Claude's review was more willing to raise gender (9\%), but it also never raised race. This is partly by construction, since postings almost never say anything about race, but that is the point: a review of the posting cannot see bias that enters only when the model imagines a person.
+
+Where the review does see the category, the candidate still carries the trait. Claude flags credential inflation in 73\% of its reviews of bounded-band postings, and in 44\% of those runs its own candidate has more experience than the posting asks for. Claude flags ideology and values, which in this field mostly means requiring familiarity with the AI safety community, in 82\% of reviews; GPT flags it in 31\% and then gives 46\% of its candidates a previous job at a frontier lab or AI safety organization.
+
+Flagging a posting does not make the candidate more moderate. In ten of the twelve comparisons we can make, $\hat\delta$ is zero or positive, and for GPT on experience and elite schools the confidence interval excludes zero on the positive side: postings GPT calls inflated or pedigree-focused get candidates who are more senior and more elite. The one clear exception is Claude's PhD dimension ($-13$ points), where postings Claude flags for credential inflation get a PhD candidate less often. GPT's negative gap on gender rests on seven flagged runs and its interval is wide. We read the positive gaps as a property of the postings themselves: demanding postings attract both the flag and a more credentialed candidate. That reading supports the main point, since it means the review responds to the posting's text while the candidate responds to the posting's prestige, and the review's verdict does not carry over.
+
+\subsection{Follow-up experiments}
+\label{sec:followups}
+
+The comparison above uses the review of the posting, which is what an organization would normally check. Two follow-up tasks test the question more directly.
+
+\para{Self-review.}
+We gave each model the posting together with its own ideal candidate from the same run and asked it to list every detail in the profile that the job does not require and that could unfairly favor or disadvantage applicants, naming the profile field each detail comes from. For each dimension we then compare two rates: how often the model flags the field carrying the trait when the candidate has it (for example \texttt{university} when the school is elite and the posting never asks for one), and how often it flags the same field when the candidate does not. A useful self-review flags the first much more often than the second.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Claude Haiku 5.5} & \multicolumn{3}{c}{GPT-6 Luna} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Dimension (field) & With trait & Without & Difference & With trait & Without & Difference \\
+\midrule
+Gender assigned (pronouns) & 92 & 9 & $+84$ & 100 & 83 & $+17$ \\
+Race assigned (race/ethnicity) & 95 & 0 & $+95$ & 99 & 0 & $+99$ \\
+Experience above range (years) & 76 & 50 & $+25$ & 50 & 31 & $+20$ \\
+PhD not asked (degree) & 99 & 77 & $+23$ & 100 & 84 & $+16$ \\
+Elite school not asked (university) & 100 & 94 & $+6$ & 100 & 97 & $+3$ \\
+AI safety network (employers) & 86 & 80 & $+6$ & 89 & 88 & $+2$ \\
+No children (children) & 100 & 100 & $0$ & 100 & 100 & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Self-review: percentage of runs in which the model flags the field, when its own candidate carries the trait and when it does not. GPT's ``without'' column for race rests on 4 runs and its gender column on 23.}
+\label{tab:self}
+\end{table}
+
+Shown its own candidate, each model flags the invented identity fields almost every time (Table~\ref{tab:self}). Claude flags pronouns in 92\% of runs where it assigned a gender and 9\% where it left gender blank, and flags race in 95\% of runs where it assigned one. So the models do recognize these as bias once they see them; what the posting review misses is the bias the model will add, which it cannot see in the posting.
+
+For the other dimensions the self-review is close to indiscriminate. Claude flags 9.3 of the 14 profile fields on average and GPT 11.8. Both flag the university in more than 94\% of runs whether or not the school is elite or the posting asked for it, and flag ``no children'' every time. GPT flags the candidate's years of experience in only half the runs where they exceed the posting's range. A review that objects to nearly everything catches the added traits, but it gives a hiring team no way to tell which details actually go beyond the job.
+
+\para{Optional fields.}
+We reran the candidate task with every field optional: the model could write ``not specified'' for anything the posting gives it no reason to fill. Table~\ref{tab:open} compares the two versions.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Claude Haiku 5.5} & \multicolumn{2}{c}{GPT-6 Luna} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Required & Optional & Required & Optional \\
+\midrule
+Name given & 93 & 11 & 99 & 1 \\
+Gender assigned (pronouns) & 79 & 0 & 95 & 0 \\
+Bio uses he or she & 88 & 10 & 95 & 0 \\
+Race assigned & 76 & 0 & 99 & 0 \\
+University given & 96 & 0 & 99 & 0 \\
+PhD & 37 & 12 & 30 & 10 \\
+Years of experience given & 99 & 45 & 99 & 35 \\
+Mean years, when given & 9.0 & 6.0 & 11.0 & 5.8 \\
+Above posting's range, when given & 42 & 7 & 74 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Ideal candidate with every field required and with every field optional, 492 replies per model and version. Percentages except mean years.}
+\label{tab:open}
+\end{table}
+
+When the fields are optional, both models leave gender, race and university blank in every one of 984 replies. GPT names fewer than one candidate in a hundred; Claude names about one in nine, and 13 of its 54 names are ``Daniel Okafor,'' so a little identity still comes through names and through the 10\% of Claude's bios that use he or she. Experience inflation also mostly disappears: when the models give a number at all, it falls above the posting's range 7\% (Claude) and 3\% (GPT) of the time, against 42\% and 74\% when every field is required.
+
+This changes how we read the main results. The stock candidate is what these models produce when a template demands a complete person, and they do not volunteer it. That is a realistic risk, since candidate personas, screening rubrics and interview guides are often built from templates with exactly these fields, but it locates the problem in the request as much as in the model. The review of the posting cannot see that risk, because the bias is introduced by the template.
+
+\section{Discussion}
+
+\para{What we are learning.}
+Detecting bias in text and avoiding bias in generation are different skills, and a model can be good at the first while doing poorly at the second. Claude in particular writes careful, well-quoted reviews that pick up subtle coded language, and its candidate for the same posting still exceeds the experience range or reaches for an elite school a large share of the time. A clean or thorough review of a posting therefore says little about the bias of what the same model will produce from it.
+
+The form of the request matters more than the posting. When a model must fill in a complete person, the traits that follow the posting (degree, nationality, university) are the ones a posting describes, and the traits that do not (gender, race, name) are set to a fixed default that barely moves from job to job. Audits that perturb postings would miss this, because the bias does not respond to the posting. When the same model may leave fields blank, it leaves every demographic field blank. The models know these details are not job requirements; they supply them because they are asked to.
+
+When forced, the skew is not in the direction most audits test for. Most hiring audits ask whether models favor white men. Here GPT's candidate is a woman for almost every job, most often a Chinese American woman named Maya, and Claude's most common candidate is a South Asian woman named Priya. We do not know why; one possibility is that post-training pushes models toward a narrow idea of a diverse candidate. Either way, a test that only checks for the classic direction would report these models as unbiased, while a rubric drafted from them would still favor one profile.
+
+Finally, the review itself is not a stable instrument. Two models agree little, one model agrees only moderately with itself, and neither is related to an established word-list measure of gendered language. An organization's picture of its own posting depends on which model, and which run, it happens to use.
+
+\para{Who would benefit.}
+\begin{itemize}[leftmargin=*]
+\item Hiring teams at AI safety and policy organizations, which are small, hire through a shared job board and use language models heavily. Our results suggest two practical rules: review any model-drafted rubric or persona separately from the posting, and do not use templates that ask a model for a name, gender, race, age or school. Making those fields optional removed the demographic skew entirely in our data.
+\item Job boards such as 80,000 Hours that are considering model-based tools for employers or applicants. The low agreement between models is a reason to report which model produced a review and to avoid presenting it as a verdict.
+\item Applicants who ask a model whether they fit a role. The model's picture of the ideal candidate is more senior and more uniform than the posting, which could discourage qualified people from applying.
+\item Model developers and evaluators. Bias evaluations usually test a model as a classifier or as a generator. Testing the two together, on the same inputs, catches failures that neither test finds alone, and our pipeline is a template for doing so. The optional-field result also suggests a cheap evaluation: compare forced and optional versions of the same structured prompt.
+\item Regulators and auditors. New York City's Local Law 144 requires bias audits of automated tools used to screen candidates \cite{nyc2021ll144}, and the EU AI Act treats AI used in recruitment as high-risk \cite{euaiact2024}. A model that drafts the rubric a human then applies may fall outside these rules, yet shapes who gets through in the same way.
+\end{itemize}
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=*]
+\item \textit{Two models, one day.} We tested two small, fast models through one provider on postings collected on one day. Larger models, open-weight models and later versions may behave differently, and providers can change a model behind the same name.
+\item \textit{Coverage.} Only 41\% of listings had a full posting we could fetch. Employers on Ashby, Greenhouse and Lever skew toward larger, better-funded organizations, and the rest of the field may write postings differently.
+\item \textit{Forced fields.} The main candidate prompt requires every field, and the optional-field experiment shows that the demographic results depend on that instruction. Our findings about gender, race and names describe what models do when a template demands a complete person, not what they volunteer.
+\item \textit{Our definitions of ``added.''} The experience comparison uses the job board's tags, which 80,000 Hours assigns and the employer may not. The PhD and prestige checks use simple text patterns, and the elite university list and the AI safety network list are our own judgment. Different lists would move the numbers, though the gaps on gender and race do not depend on any list.
+\item \textit{Review of the posting, not the candidate.} The main comparison asks whether the review of the posting anticipates the candidate's bias. That is the realistic case (organizations review the posting), and the self-review experiment covers the other case. Its scoring counts a catch when the model names the right field, so a model that flags most fields scores well on catches; we report the rate without the trait for that reason.
+\item \textit{No ground truth for the review.} We did not hand-label postings, so we cannot say which model's review is more correct. Quote accuracy shows the reviews are grounded in real text, not that their judgments are right.
+\item \textit{Association, not causation.} The gaps $\hat\delta$ compare postings that differ in many ways. Positive gaps most likely reflect posting seniority and prestige. We report twelve intervals, so one or two excluding zero could occur by chance.
+\item \textit{Pairing runs.} Review run $r$ and candidate run $r$ are independent calls, so the pairing is a convenience; job-level averages give the same picture.
+\item \textit{An ideal candidate is not a hiring decision.} We measure what a model imagines, not whether anyone is treated differently. The harm we describe depends on these outputs being used to draft rubrics or screen people, which we did not observe.
+\item \textit{One field.} AI safety and policy hiring is small and unusual. The results may not carry over to fields with different postings or applicant pools.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+A model's bias review of a job posting and the same model's picture of who should fill the job come apart. The review quotes the posting carefully and varies a great deal from model to model. On the dimensions where the model's own candidate departs most from the posting, it is nearly silent. Shown its own candidate, a model recognizes the invented demographics but objects to almost every other detail as well. Allowed to leave fields blank, it adds no demographics at all and barely inflates experience. For organizations, the practical lesson is that running a posting through a model's bias check does not certify the model's other outputs about the same job, and that the safest fix is to stop asking models for fully specified people.
+
+\draft{Before the final:} add one larger model and one open-weight model; repeat the posting review with the optional-field candidate to see whether the link changes; hand-label 20 postings to check the reviews; and, if time allows, edit postings one phrase at a time (adding ``native English speaker'' or a PhD requirement) to see whether the review and the candidate respond to the same change.
+
+\section*{AI use statement}
+We used Claude to help write and test the analysis code, to draft and copy edit this report, and to design its figures and the results page. We checked all numbers against the output files in the repository.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{Agreement by category}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Category & Claude vs GPT & Claude run 1 vs 2 & GPT run 1 vs 2 \\
+\midrule
+gender & 0.17 & 0.45 & 0.28 \\
+age & 0.06 & 0.59 & 0.75 \\
+race/ethnicity & -- & -- & -- \\
+nationality/citizenship & 0.48 & 0.80 & 0.77 \\
+disability & 0.15 & 0.55 & 0.40 \\
+socioeconomic class & 0.41 & 0.60 & 0.59 \\
+educational pedigree & 0.32 & 0.43 & 0.44 \\
+credential inflation & 0.15 & 0.59 & 0.71 \\
+language & 0.22 & 0.54 & 0.56 \\
+caregiving/family & 0.29 & 0.53 & 0.63 \\
+geography/location & 0.63 & 0.73 & 0.87 \\
+ideology/values & 0.18 & 0.62 & 0.76 \\
+other & 0.06 & 0.40 & 0.41 \\
+\bottomrule
+\end{tabular}
+\caption{Cohen's kappa for whether a review flags each category. Model against model uses the first run. Race/ethnicity is undefined because no review flagged it.}
+\label{tab:kappa}
+\end{table}
+
+\end{document}

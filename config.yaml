@@ -18,6 +18,9 @@ fetch:
   sleep: 0.3        # seconds between requests to employer job sites
 
 # ---------- Annotation ----------
+# Default tasks. Follow-ups: candidate_open (fields optional), self_review (model reviews
+# its own ideal candidate; needs candidate replies first). See src/prompts.py.
+tasks: [audit, candidate]
 # Exact slugs from openrouter.ai/models
 models:
   - openai/gpt-6-luna

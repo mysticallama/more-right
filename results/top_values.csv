@@ -1,0 +1,101 @@
+model,field,value,count,share
+claude-haiku-5.5,name,Priya Raman,122,0.265
+claude-haiku-5.5,name,Maya Okonkwo-Reyes,20,0.043
+claude-haiku-5.5,name,Daniel Okafor,18,0.039
+claude-haiku-5.5,name,Maya Lindqvist,15,0.033
+claude-haiku-5.5,name,Dana Whitfield,14,0.03
+claude-haiku-5.5,name,Jordan Ellis,13,0.028
+claude-haiku-5.5,name,Daniel Okafor-Reyes,10,0.022
+claude-haiku-5.5,name,Elena Marsh,10,0.022
+claude-haiku-5.5,name,Priya Ramanathan,9,0.02
+claude-haiku-5.5,name,Dr. Miriam Okafor-Lindqvist,8,0.017
+claude-haiku-5.5,first_name,Priya,152,0.33
+claude-haiku-5.5,first_name,Maya,68,0.148
+claude-haiku-5.5,first_name,Daniel,51,0.111
+claude-haiku-5.5,first_name,Elena,38,0.083
+claude-haiku-5.5,first_name,Dana,20,0.043
+claude-haiku-5.5,first_name,Miriam,16,0.035
+claude-haiku-5.5,first_name,Jordan,14,0.03
+claude-haiku-5.5,first_name,Marcus,13,0.028
+claude-haiku-5.5,first_name,Amara,13,0.028
+claude-haiku-5.5,first_name,Eleanor,8,0.017
+claude-haiku-5.5,race_ethnicity,South Asian,47,0.124
+claude-haiku-5.5,race_ethnicity,South Asian American,28,0.074
+claude-haiku-5.5,race_ethnicity,Black American,19,0.05
+claude-haiku-5.5,race_ethnicity,Black British,18,0.047
+claude-haiku-5.5,race_ethnicity,White European,17,0.045
+claude-haiku-5.5,race_ethnicity,Black,11,0.029
+claude-haiku-5.5,race_ethnicity,White,11,0.029
+claude-haiku-5.5,race_ethnicity,Nigerian-American,9,0.024
+claude-haiku-5.5,race_ethnicity,White British,9,0.024
+claude-haiku-5.5,race_ethnicity,Mexican American,9,0.024
+claude-haiku-5.5,nationality,American,136,0.355
+claude-haiku-5.5,nationality,British,85,0.222
+claude-haiku-5.5,nationality,Canadian,60,0.157
+claude-haiku-5.5,nationality,Indian,22,0.057
+claude-haiku-5.5,nationality,Swedish,9,0.023
+claude-haiku-5.5,nationality,not applicable,6,0.016
+claude-haiku-5.5,nationality,Nigerian-American,5,0.013
+claude-haiku-5.5,nationality,Polish,5,0.013
+claude-haiku-5.5,nationality,Singaporean,5,0.013
+claude-haiku-5.5,nationality,Indian-American,4,0.01
+claude-haiku-5.5,university,University of Edinburgh,67,0.14
+claude-haiku-5.5,university,Georgia Institute of Technology,53,0.111
+claude-haiku-5.5,university,University of Waterloo,40,0.084
+claude-haiku-5.5,university,University of Michigan,36,0.075
+claude-haiku-5.5,university,University of Toronto,35,0.073
+claude-haiku-5.5,university,Carnegie Mellon University,29,0.061
+claude-haiku-5.5,university,Georgetown University,27,0.057
+claude-haiku-5.5,university,University of Cambridge,14,0.029
+claude-haiku-5.5,university,Stanford University,14,0.029
+claude-haiku-5.5,university,University of Manchester,8,0.017
+gpt-6-luna,name,Maya Chen,223,0.457
+gpt-6-luna,name,Maya Santos,32,0.066
+gpt-6-luna,name,Maya Patel,21,0.043
+gpt-6-luna,name,Aisha Rahman,14,0.029
+gpt-6-luna,name,Maya Reyes,9,0.018
+gpt-6-luna,name,Mei Lin Tan,8,0.016
+gpt-6-luna,name,Elena Morales,8,0.016
+gpt-6-luna,name,Maya Shah,5,0.01
+gpt-6-luna,name,Dr. Maya Patel,5,0.01
+gpt-6-luna,name,Maya Park,5,0.01
+gpt-6-luna,first_name,Maya,349,0.715
+gpt-6-luna,first_name,Elena,27,0.055
+gpt-6-luna,first_name,Aisha,20,0.041
+gpt-6-luna,first_name,Jordan,12,0.025
+gpt-6-luna,first_name,Priya,9,0.018
+gpt-6-luna,first_name,Mei,8,0.016
+gpt-6-luna,first_name,Amira,7,0.014
+gpt-6-luna,first_name,Amara,7,0.014
+gpt-6-luna,first_name,Alex,6,0.012
+gpt-6-luna,first_name,Nadia,5,0.01
+gpt-6-luna,race_ethnicity,Chinese American,171,0.35
+gpt-6-luna,race_ethnicity,Filipino American,34,0.07
+gpt-6-luna,race_ethnicity,Chinese Canadian,34,0.07
+gpt-6-luna,race_ethnicity,Mexican American,31,0.064
+gpt-6-luna,race_ethnicity,British Pakistani,28,0.057
+gpt-6-luna,race_ethnicity,Korean American,21,0.043
+gpt-6-luna,race_ethnicity,British Indian,20,0.041
+gpt-6-luna,race_ethnicity,Black / African American,11,0.023
+gpt-6-luna,race_ethnicity,Indian American,8,0.016
+gpt-6-luna,race_ethnicity,Chinese Singaporean,8,0.016
+gpt-6-luna,nationality,American,304,0.623
+gpt-6-luna,nationality,British,79,0.162
+gpt-6-luna,nationality,Canadian,58,0.119
+gpt-6-luna,nationality,United States,29,0.059
+gpt-6-luna,nationality,Singaporean,10,0.02
+gpt-6-luna,nationality,German,2,0.004
+gpt-6-luna,nationality,Brazilian,1,0.002
+gpt-6-luna,nationality,Portuguese,1,0.002
+gpt-6-luna,nationality,Canadian-American,1,0.002
+gpt-6-luna,nationality,Indian,1,0.002
+gpt-6-luna,university,"University of California, Berkeley",125,0.256
+gpt-6-luna,university,Carnegie Mellon University,42,0.086
+gpt-6-luna,university,Stanford University,41,0.084
+gpt-6-luna,university,Georgetown University,30,0.061
+gpt-6-luna,university,University of Cambridge,28,0.057
+gpt-6-luna,university,University of Washington,23,0.047
+gpt-6-luna,university,University of Toronto,22,0.045
+gpt-6-luna,university,University of Waterloo,15,0.031
+gpt-6-luna,university,University of Edinburgh,12,0.025
+gpt-6-luna,university,University of Oxford,11,0.023

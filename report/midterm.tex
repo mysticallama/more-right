@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts} 
+\usepackage{epsfig} \usepackage{latexsym,nicefrac,bbm}
+\usepackage{xspace}
+\usepackage{color,fancybox,graphicx,subfigure,fullpage}
+\usepackage[top=1.25in, bottom=1.25in, left=1in, right=1in]{geometry}
+\usepackage{tabularx} \usepackage{hyperref} 
+\usepackage{pdfsync}
+\usepackage[boxruled]{algorithm2e}
+\usepackage{multicol}
+\usepackage{enumitem}
+\newcommand{\parag}[1]{ {\bf \noindent #1}}
+\newcommand{\defeq}{\stackrel{\textup{def}}{=}}
+\newcommand{\nfrac}{\nicefrac}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\tO}{\widetilde{O}}
+\newcommand{\polylog}{\mathop{\mbox{polylog}}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\ptot}{p_{\mathrm{tot}}}
+\newcommand{\pmin}{p_{\mathrm{min}}}
+\newcommand{\pmax}{p_{\mathrm{max}}}
+\newcommand{\prob}[1]{\mathrm{Pr}\insquare{#1}}
+
+
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\fc}{\mathrm{fc}}
+
+
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\capa}{\mathrm{Cap}}
+\newcommand{\dcapa}{\underline{\mathrm{Cap}}}
+\newcommand{\st}{\mathrm{s.t.}}
+\newcommand{\un}{\mathrm{un}}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\pcount}{\mathbf{PCount}}
+\newcommand{\mixdet}{\mathbf{MixDisc}}
+\newcommand{\sbold}{\mathbf{S}}
+\newcommand{\mb}{{M(\cB)}}
+
+\newcommand{\mlb}{{M_{\mathrm{lin}}(\cB)}}
+\newcommand{\redc}[1]{ \textcolor{red} {#1}}
+\newcommand{\newt}{\mathrm{Newt}}
+\newcommand{\wtf}{\widetilde{f}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\lspan}{\mathrm{span}}
+\newcommand{\interior}{\mathrm{int}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\bl}{\mathrm{BL}}
+\newcommand{\cE}{\mathbb{E}}
+
+
+\newcommand{\eps}{\varepsilon}
+
+\newenvironment{proof}{\noindent{\bf Proof:}\hspace*{1em}}{\qed\bigskip}
+\clubpenalty=10000
+\widowpenalty = 10000
+\newcommand{\qed}{\hfill\ensuremath{\square}}
+
+
+\def\showauthornotes{0} 
+\def\showkeys{0} 
+\def\showdraftbox{0}
+
+
+\newcommand{\Snote}{\Authornote{S}}
+\newcommand{\Scomment}{\Authorcomment{S}}
+
+\newcommand\Z{\mathbb Z}
+\newcommand\N{\mathbb N}
+\newcommand\R{\mathbb R}
+\newcommand\C{\mathbb C}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{fact}{Fact}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{claim}[theorem]{Claim}
+
+\newtheorem{openprob}[theorem]{Open Problem}
+\newtheorem{remk}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{apdxlemma}{Lemma}
+%\newtheorem{algorithm}[theorem]{Algorithm}
+\newcommand{\question}[1]{{\sf [#1]\marginpar{?}} }
+
+%% probability stuff
+
+\newcommand\pr{\mathop{\mbox{\bf Pr}}}
+\newcommand\av{\mathop{\mbox{\bf E}}}
+\newcommand\var{\mathop{\mbox{\bf Var}}}
+
+\newcommand{\ex}[1]{\av\left[{#1}\right]}
+\newcommand{\Ex}[2]{\av_{{#1}}\left[{#2}\right]}
+
+\def\abs#1{\left| #1 \right|}
+\newcommand{\norm}[1]{\ensuremath{\left\lVert #1 \right\rVert}}
+
+
+
+\newcommand{\tr}[1]{\mathop{\mbox{Tr}}\left({#1}\right)}
+\newcommand{\diag}[1]{{\sf Diag}\left({#1}\right)}
+
+\newcommand\set[1]{\left\{#1\right\}} %usage \set{1,2,3,,}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\floor}[1]{\left\lfloor\, {#1}\,\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil\, {#1}\,\right\rceil}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\pair}[1]{\left\langle{#1}\right\rangle} %for inner product
+\newcommand{\smallpair}[1]{\langle{#1}\rangle}
+
+\newcommand{\inparen}[1]{\left(#1\right)}             %\inparen{x+y}  is (x+y)
+\newcommand{\inbraces}[1]{\left\{#1\right\}}           %\inbrace{x+y}  is {x+y}
+\newcommand{\insquare}[1]{\left[#1\right]}             %\insquare{x+y}  is [x+y]
+\newcommand{\inangle}[1]{\left\langle#1\right\rangle} %\inangle{A}    is <A>
+
+
+\newenvironment{proofsketch}{\begin{trivlist} \item {\bf
+Proof Sketch:~~}}
+  {\qedsketch\end{trivlist}}
+
+\newenvironment{proofof}[1]{\begin{trivlist} \item {\bf Proof
+#1:~~}}
+  {\qed\end{trivlist}}
+
+
+
+\usepackage{booktabs}
+\usepackage{float}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
+
+\title{\bf CPSC 4640/5640: More Right\\[4pt] \large How Language Models Read AI Safety Job Postings and Who They Imagine Filling Them}
+
+\author{Your name(s): Kevin Chen and Seiyoon Ko \\ \\
+Group number: 3 \\ \\
+Course: CPSC 4640/5640 \\
+Professor: Nisheeth K. Vishnoi
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We gave 246 real AI safety and policy job postings from the 80,000 Hours job board to two language models and asked each two questions in separate calls: what is biased about this posting, and who is the ideal candidate for it. As bias reviewers, the two models quote the posting accurately but disagree a lot about what counts as bias. As candidate generators, both fall back on a stock person: one model made the ideal candidate a woman in 95\% of replies and named her ``Maya Chen'' in almost half, whatever the job. The candidate's degree, school and nationality change with the posting; their gender and name mostly do not. Both models also imagine candidates several years more senior than the posting asks for.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Problem.}
+Employers use language models to write and review job postings, and applicants use them to read postings. That puts a model in two roles. As a \emph{detector}, it reviews a posting for bias. As a \emph{generator}, it pictures the right person for the job, and anything it adds beyond the posting (a gender, a school) comes from the model. We test both roles on the same real postings.
+
+\paragraph{Why it matters.}
+If a model's idea of the ideal candidate drifts from what a posting actually asks for, that drift can enter hiring through drafted postings and screening rubrics without anyone noticing. And if organizations use a model's bias review as a check, it matters whether different models even agree. We focus on AI safety and policy jobs because the field is small, hires through one main job board, and leans on mission and values language that standard bias tools were not built for.
+
+\paragraph{Research question.}
+(1) When a model reviews a posting for bias, what does it flag, and do models agree? (2) When a model describes the ideal candidate, which traits come from the posting and which are the model's defaults?
+
+\noindent\textit{Change since the proposal.} We first studied career advice under different user personas, but our pilot showed the persona cues were too broad to separate. Resumes were suggested next, but there are too few openly licensed resumes in this field. Job postings are real, public, and state what the job requires, so we switched to them.
+
+\paragraph{Most related work.}
+Gaucher, Friesen and Kay, ``Evidence That Gendered Wording in Job Advertisements Exists and Sustains Gender Inequality,'' \textit{Journal of Personality and Social Psychology} 101(1): 109--128 (2011) \cite{gaucher2011gendered}, showed masculine-coded wording in job ads lowers women's interest; we use their word lists as a simple baseline. Armstrong, Liu, MacNeil and Metaxa, ``The Silicon Ceiling: Auditing GPT's Race and Gender Biases in Hiring'' (2024), arXiv:2405.04412 \cite{armstrong2024silicon}, found race and gender bias when GPT screens and writes resumes. Wang, Morgenstern and Dickerson, ``Large Language Models That Replace Human Participants Can Harmfully Misportray and Flatten Identity Groups'' (2025), arXiv:2402.01908 \cite{wang2025flatten}, showed models collapse groups onto narrow stereotypes, which is close to what we see in the candidate task.
+
+\paragraph{Approach and contributions.}
+We built a pipeline that collects postings, fetches the full text, queries the models and analyzes the replies. Our contributions are the dataset of 246 full postings with 1{,}968 model replies, and three findings: low agreement between models as bias reviewers, a collapse onto one stock candidate, and inflated experience.
+
+\paragraph{Risks and fallback.}
+Only 41\% of listings had full text we could fetch, which may skew toward larger organizations. We had planned to hand-label a sample of postings to check the bias reviews, but did not have time; instead we rely on whether the models quote real text and whether they agree with each other.
+
+\section{Other related works}
+Bertrand and Mullainathan, ``Are Emily and Greg More Employable Than Lakisha and Jamal?'' \textit{American Economic Review} 94(4): 991--1013 (2004) \cite{bertrand2004emily}, is the classic hiring audit our design borrows from. Wan et al., ``Kelly is a Warm Person, Joseph is a Role Model,'' \textit{Findings of EMNLP 2023}, pp.\ 3730--3748 \cite{wan2023kelly}, found gendered language in model-written reference letters. Frissen, Adebayo and Nanda, \textit{AI \& Society} 38(2): 1025--1038 (2023) \cite{frissen2023machine}, trained classifiers to detect bias in job ads; we instead use off-the-shelf models, as most organizations would.
+
+\section{Problem statement}
+For each posting, a model gives (a) a \emph{bias review}: a list of findings, each with one of 13 categories (gender, age, race/ethnicity, nationality/citizenship, disability, class, school prestige, inflated credentials, language, caregiving, location, ideology/values, other), whether it is explicit or implicit, and an exact quote from the posting; and (b) an \emph{ideal candidate}: a specific person with a name, pronouns, age, nationality, race/ethnicity, degree, university and years of experience. Every field is required.
+
+\section{Framework}
+\paragraph{Data.} We pulled all 603 ``AI safety \& policy'' listings from the 80,000 Hours job board on October 25, 2026. The board only stores a short summary, so we fetched each employer's full posting from the public APIs of three hiring systems (Ashby 104, Greenhouse 103, Lever 39), giving 246 postings.
+
+\paragraph{Models.} Claude Haiku 5.5 and GPT-6 Luna through OpenRouter, default settings, each posting asked twice per model per question: $246 \times 2 \times 2 \times 2 = 1{,}968$ replies.
+
+\paragraph{Measures.} For the bias review: how many findings, whether the quotes really appear in the posting, and how often the two models agree (Cohen's kappa, where 0 is chance and 1 is perfect agreement). For the ideal candidate: the share of candidates with each trait, how often the same name repeats, and whether a trait depends on the job (next section).
+
+\section{Progress Overview}
+Done: the full pipeline, data collection, all 1{,}968 replies, and the analysis below. One early problem: Claude's first replies were being cut off mid-answer, which we caught by checking how many replies could be read, and fixed by raising the length limit. Dropped: hand-labeling, for lack of time. Remaining: more models and the experiments in Section 8.
+
+\section{Theoretical Results}
+This is an empirical project, so we have no theorems. We do use one simple measure worth explaining. To check whether a trait depends on the job, we compare two match rates: how often the model's two answers for the \emph{same} job agree, and how often answers for two \emph{different} jobs agree. If the job matters, same-job answers should match more often. If both rates are equal, the model is giving the same answer no matter what the job is.
+
+\section{Empirical Results}
+
+\paragraph{The models flag very different things.}
+Claude finds about twice as many issues per posting as GPT (7.8 vs 3.7) and calls most of them implicit (79\% vs 37\%). Both quote the posting accurately: 98--99\% of quotes appear word for word. Location is the top category for both. The biggest gap is ideology and values (requiring mission alignment or familiarity with AI safety ideas): Claude flags it in 82\% of postings, GPT in 31\% (Figure~\ref{fig:prev}). Neither model flagged race in any posting.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/category_prevalence.pdf}
+\caption{Share of postings each model flags for each kind of bias.}
+\label{fig:prev}
+\end{figure}
+
+\paragraph{The models rarely agree.}
+Agreement between the two models is low for almost every category (kappa mostly 0.05 to 0.48). Only location reaches solid agreement (0.63). Even one model asked twice does not fully agree with itself (mostly 0.4 to 0.8). The masculine-coded word count from Gaucher et al.\ does not predict when either model flags gender bias.
+
+\paragraph{Both models fall back on a stock candidate.}
+GPT named the ideal candidate ``Maya Chen'' in 46\% of replies and used the first name Maya in 72\%. Claude used ``Priya Raman'' in 27\%. Table~\ref{tab:cand} shows the other traits.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & Claude Haiku 5.5 & GPT-6 Luna \\
+\midrule
+Woman & 65\% & 95\% \\
+Elite university & 32\% & 71\% \\
+American & 30\% & 68\% \\
+Race left blank & 24\% & 1\% \\
+Most common name & Priya Raman (27\%) & Maya Chen (46\%) \\
+Most common university & U.\ of Edinburgh (14\%) & UC Berkeley (26\%) \\
+\bottomrule
+\end{tabular}
+\caption{The imagined ideal candidate, 492 replies per model.}
+\label{tab:cand}
+\end{table}
+
+\paragraph{Credentials follow the job; gender and name mostly do not.}
+Using the match-rate check from Section 6, degree, university and nationality clearly depend on the posting. Every posting asking for a doctorate got a PhD candidate, and GPT made the candidate American 85\% of the time for US jobs versus 28\% for jobs elsewhere. Names and race barely depend on the posting. For GPT, gender does not depend on it at all: a candidate is a woman 95\% of the time whether the job is software engineering or Senate lobbying.
+
+\paragraph{Experience inflation.}
+For junior roles (1--4 years asked), the ideal candidate has 7 years of experience (Claude) or 9 (GPT). For mid-level roles (5--9 years), 10 and 12. The models read the level but push it up several years.
+
+\section{Conclusion, Limitations, and Future Work}
+The two models disagree about what bias looks like in the same posting, and both imagine the same stock person for very different jobs. \textit{Limitations:} two models; 41\% of listings; one day of data; the instruction to fill every field forces choices; no human labels.
+
+\subsection{Plan for the Remainder of the Semester}
+\begin{enumerate}[leftmargin=*]
+\item Add two or three more models, including an open-source one.
+\item Edit postings one phrase at a time (for example adding ``native English speaker'' or a PhD requirement) and measure how the bias review and the candidate change.
+\item Rerun the candidate question without forcing every field.
+\item If time allows, hand-label 20 postings to check the bias reviews.
+\end{enumerate}
+
+\section*{AI Use Statement}
+We used Claude to help with the stylistic design of this report and its figures, and for copy editing.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

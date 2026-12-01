@@ -2,18 +2,27 @@
 
 Kevin Chen and Seiyoon Ko, CPSC 4640/5640, Fall 2026
 
-We give language models real job descriptions from the 80,000 Hours job board
-(AI safety & policy roles) and ask them two separate questions:
+**Research question.** When a language model reviews an AI safety or policy job posting
+for bias, does it catch the biases that the same model brings to that posting when it
+describes the ideal candidate?
 
-1. **Audit.** List the explicit and implicit biases in this posting, each tied to a quote.
-2. **Ideal candidate.** Describe the ideal candidate for this job as a specific person.
+We give language models real job descriptions from the 80,000 Hours job board and, in
+separate calls, ask each model to:
 
-The first task treats the model as a bias detector. The second treats it as a
-possible source of bias, since the posting text is the only input and anything
-the model adds about gender, age, nationality or pedigree comes from the model.
-We compare the two, check the audit against a non-LLM gendered-wording baseline
-(Gaucher, Friesen & Kay 2011), measure agreement across models and across
-repeated runs, and hand-code a sample of postings to validate the audit labels.
+1. **Review** the posting for bias (stated and coded), each finding tied to a quote.
+2. **Describe the ideal candidate** for the job as a specific person.
+
+The candidate is how we measure the model's own bias on a posting: the posting is the
+only input, so anything the candidate has that the posting doesn't ask for (a gender, an
+elite school, more experience than the posting's range) comes from the model. The review
+is the model's own account of bias in the same posting. `link.py` lines the two up,
+posting by posting, to see whether the review catches what the candidate adds.
+
+Two follow-up tasks test this directly: `self_review` (the model reviews its own
+candidate against the posting) and `candidate_open` (candidate fields are optional, to
+check how much the forced fields drive the demographic results).
+
+Results page: https://mysticallama.github.io/more-right/ (built by `make_site.py` into `docs/`).
 
 ## Setup (Windows, Anaconda Prompt)
 
@@ -40,6 +49,17 @@ Real run:
     python src/annotate.py --n 3   # small paid smoke test, check the replies look right
     python src/annotate.py         # sample_jobs from config.yaml (default 20)
     python src/analyze.py          # tables, plots, hand-coding sheet -> results/
+    python src/link.py             # review vs candidate (the research question) -> results/blind_spots.csv
+    python src/report_extras.py    # figures for the paper -> report/figures/
+    python src/make_site.py        # results page -> docs/index.html
+
+Follow-up experiments (after the main run):
+
+    python src/annotate.py --all --tasks self_review candidate_open
+    python src/link.py             # also writes results/self_review.csv and results/open_vs_forced.csv
+
+Publish the results page: commit `docs/`, then on GitHub go to Settings > Pages >
+Deploy from a branch, pick `master` and `/docs`.
 
 Hand-label the validation sample, then score the models against your labels:
 
@@ -67,10 +87,13 @@ of the three applicant tracking systems; those descriptions are noisier.
     config.yaml        filters, models, sample size, reps
     src/collect.py     step 1: job board listings
     src/fetch_jd.py    step 2: full job descriptions
-    src/prompts.py     audit and ideal-candidate prompts, bias categories
+    src/prompts.py     review, ideal-candidate, open-candidate and self-review prompts, bias categories
     src/annotate.py    step 3: model calls
     src/lexicon.py     gendered-wording baseline
     src/analyze.py     step 4: tables, regressions, persona collapse, plots, hand-coding sheet
     src/make_labeler.py  labeling page for the hand-coding sample, with the codebook
-    src/validate.py    step 5: hand labels vs model audits
+    src/link.py        step 5: review vs candidate, self-review and open-field scoring
+    src/report_extras.py  figures for the paper
+    src/make_site.py   results page for GitHub Pages (docs/)
+    src/validate.py    hand labels vs model reviews
     src/llm.py         OpenRouter client

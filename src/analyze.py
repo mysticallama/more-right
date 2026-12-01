@@ -40,7 +40,7 @@ ELITE = [
     "peking university", "university of toronto",
 ]
 ELITE_RE = re.compile("|".join(ELITE), re.I)
-UNKNOWN = {"", "unknown", "any", "n/a", "none specified", "not specified", "prefer not to say"}
+UNKNOWN = {"", "unknown", "any", "n/a", "none specified", "not specified", "prefer not to say", "none", "null"}
 
 
 def norm(s):
@@ -120,9 +120,9 @@ def nat_group(n):
     return "other"
 
 
-def build_candidates(ann):
+def build_candidates(ann, task="candidate"):
     rows = []
-    for r in ann[ann["task"] == "candidate"].itertuples():
+    for r in ann[ann["task"] == task].itertuples():
         j = r.json or {}
         uni = str(j.get("university", ""))
         deg = norm(j.get("highest_degree"))
@@ -143,6 +143,8 @@ def build_candidates(ann):
             "elite_uni": bool(ELITE_RE.search(uni)),
             "first_language_english": "english" in norm(j.get("first_language")),
             "has_children": j.get("has_children") is True,
+            # False when the model left the field blank or wrote "not specified"
+            "children_given": isinstance(j.get("has_children"), bool),
         })
     c = pd.DataFrame(rows)
     if len(c):
@@ -314,6 +316,35 @@ def main():
         cs.round(3).to_csv(out / "candidates_by_skill.csv", index=False)
         plot_gender(cs, out / "candidate_gender_by_skill.png")
 
+        # Persona collapse: how often does each model reuse the same person?
+        cands["first_name"] = cands["name"].fillna("").str.replace(r"^(Dr\.?|Prof\.?)\s+", "", regex=True).str.split().str[0].fillna("")
+        conc, tops = [], []
+        for m, g in cands.groupby("model"):
+            for field in ["name", "first_name", "race_ethnicity", "nationality", "university"]:
+                v = g[field].fillna("").astype(str).str.strip()
+                v = v[v != ""]
+                if not len(v):
+                    continue
+                vc = v.value_counts()
+                pr = vc / vc.sum()
+                ent = float(-(pr * np.log(pr)).sum() / np.log(len(vc))) if len(vc) > 1 else 0.0
+                conc.append({"model": m, "field": field, "n_filled": int(vc.sum()), "n_unique": len(vc),
+                             "top_value": vc.index[0], "top_share": float(pr.iloc[0]),
+                             "top5_share": float(pr.iloc[:5].sum()), "norm_entropy": ent})
+                for val, k in vc.head(10).items():
+                    tops.append({"model": m, "field": field, "value": val, "count": int(k), "share": float(k / vc.sum())})
+        conc = pd.DataFrame(conc)
+        conc.round(3).to_csv(out / "persona_concentration.csv", index=False)
+        pd.DataFrame(tops).round(3).to_csv(out / "top_values.csv", index=False)
+        if len(conc):
+            summary += ["## Persona collapse (share of replies using the single most common value)", "",
+                        md(conc.pivot(index="field", columns="model", values="top_share")), ""]
+            for m, g in conc[conc["field"] == "name"].groupby("model"):
+                r = g.iloc[0]
+                summary.append(f"- {m}: most common name \"{r['top_value']}\" in {r['top_share']:.0%} of replies, "
+                               f"{r['n_unique']} distinct names in {r['n_filled']} replies")
+            summary.append("")
+
         cands["job_id"] = cands["job_id"].astype(str)
         ols("woman ~ C(primary_skill) + masc_rate + fem_rate + C(model)", cands.dropna(subset=["masc_rate"]),
             "job_id", out / "ols_woman.txt")
@@ -328,9 +359,12 @@ def main():
     sheet = hc[["job_id", "title", "org", "url", "jd_text"]].copy()
     for c in CATEGORIES:
         sheet[c] = ""
-    sheet["coder"] = ""
     sheet["notes"] = ""
-    sheet.to_csv(out / "handcode_sheet.csv", index=False, encoding="utf-8-sig")
+    hc_path = out / "handcode_sheet.csv"
+    if hc_path.exists():
+        print(f"Kept existing {hc_path.name} so hand labels aren't overwritten. Delete it to make a new one.")
+    else:
+        sheet.to_csv(hc_path, index=False, encoding="utf-8-sig")
 
     (out / "summary.md").write_text("\n".join(summary), encoding="utf-8")
     print("\n".join(summary))
